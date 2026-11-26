@@ -52,6 +52,20 @@ if (!$result["success"]) {
     exit(htmlspecialchars($result["error"] ?? "Prediction failed."));
 }
 
+// Generate molecular structure image
+$structureScript = __DIR__ . "/../../ml/generate_structure.py";
+
+$structureCommand = "py " .
+    escapeshellarg($structureScript) . " " .
+    escapeshellarg($smiles);
+
+exec($structureCommand, $imageOutput, $imageReturnCode);
+
+$imageFilename = "";
+
+if ($imageReturnCode === 0 && !empty($imageOutput)) {
+    $imageFilename = trim(end($imageOutput));
+}
 
 // Save prediction to database
 try {
