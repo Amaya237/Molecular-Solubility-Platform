@@ -182,6 +182,22 @@ try {
 
         </div>
 
+        <?php if (preg_match('/^[a-f0-9]{32}\.png$/', $imageFilename)): ?>
+
+        <div class="structure-box">
+
+            <h3>Molecular Structure</h3>
+
+            <img
+                 src="../../frontend/images/<?php echo htmlspecialchars($imageFilename); ?>"
+                alt="2D Molecular Structure"
+            >
+
+            <p>2D molecular representation generated using RDKit.</p>
+
+        </div>
+
+<?php endif; ?>
 
         <!-- Warning -->
         <?php if (!empty($result["warning"])): ?>
