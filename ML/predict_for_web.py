@@ -1,4 +1,5 @@
-
+from rdkit import Chem
+from rdkit.Chem import Descriptors, Lipinski, rdMolDescriptors
 import sys
 import json
 
@@ -11,6 +12,18 @@ from predict_solubility import (
     SIMILARITY_WARN
 )
 
+def molecular_properties(smiles):
+
+    mol = Chem.MolFromSmiles(smiles)
+
+    return {
+        "formula": rdMolDescriptors.CalcMolFormula(mol),
+        "molecular_weight": round(Descriptors.MolWt(mol), 2),
+        "logP": round(Descriptors.MolLogP(mol), 2),
+        "h_bond_donors": Lipinski.NumHDonors(mol),
+        "h_bond_acceptors": Lipinski.NumHAcceptors(mol),
+        "tpsa": round(Descriptors.TPSA(mol), 2)
+    }
 
 def predict(smiles):
 
