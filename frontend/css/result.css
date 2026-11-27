@@ -143,3 +143,27 @@ body {
         font-size: 34px;
     }
 }
+
+.structure-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.structure-box h3 {
+    margin-top: 0;
+    color: #1e293b;
+}
+
+.structure-box img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+.structure-box p {
+    color: #64748b;
+    font-size: 14px;
+}
