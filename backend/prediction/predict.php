@@ -199,6 +199,50 @@ try {
 
 <?php endif; ?>
 
+            <?php if (isset($result["properties"])): ?>
+
+    <div class="properties-section">
+
+        <h3>Molecular Properties</h3>
+
+        <div class="properties-grid">
+
+            <div class="property-card">
+                <h4>Molecular Formula</h4>
+                <p><?php echo htmlspecialchars($result["properties"]["formula"]); ?></p>
+            </div>
+
+            <div class="property-card">
+                <h4>Molecular Weight</h4>
+                <p><?php echo $result["properties"]["molecular_weight"]; ?> g/mol</p>
+            </div>
+
+            <div class="property-card">
+                <h4>LogP</h4>
+                <p><?php echo $result["properties"]["logP"]; ?></p>
+            </div>
+
+            <div class="property-card">
+                <h4>Hydrogen Bond Donors</h4>
+                <p><?php echo $result["properties"]["h_bond_donors"]; ?></p>
+            </div>
+
+            <div class="property-card">
+                <h4>Hydrogen Bond Acceptors</h4>
+                <p><?php echo $result["properties"]["h_bond_acceptors"]; ?></p>
+            </div>
+
+            <div class="property-card">
+                <h4>TPSA</h4>
+                <p><?php echo $result["properties"]["tpsa"]; ?> Å²</p>
+            </div>
+
+        </div>
+
+    </div>
+
+<?php endif; ?>
+
         <!-- Warning -->
         <?php if (!empty($result["warning"])): ?>
 

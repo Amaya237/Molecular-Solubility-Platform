@@ -32,10 +32,10 @@ def predict(smiles):
 
     # Check whether SMILES is valid
     if fp is None:
-        return {
-            "success": False,
-            "error": "Invalid SMILES notation."
-        }
+       return {
+        "success": False,
+        "error": "Invalid SMILES notation."
+    }
 
     # Convert fingerprint to model input format
     x = fp.astype(np.float32)
@@ -69,7 +69,8 @@ def predict(smiles):
         "logS": round(logs, 2),
         "classification": label,
         "similarity": round(similarity, 2),
-        "warning": warning
+        "warning": warning,
+        "properties": molecular_properties(smiles)
     }
 
 
